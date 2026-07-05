@@ -65,7 +65,7 @@ export async function getPurchases(limit = 100) {
 export async function getPurchaseSummaryRows() {
   const { data, error } = await supabase
     .from("purchases")
-    .select("product_name, quantity, total, table_number");
+    .select("product_name, quantity, total, table_number, created_at");
   if (error) throw error;
   return data || [];
 }

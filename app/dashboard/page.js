@@ -1,5 +1,6 @@
 import { getPurchaseSummaryRows } from "@/app/lib/orders-storage";
 import { supabase } from "@/app/lib/supabaseClient";
+import DashboardClient from "./DashboardClient";
 
 // server component อ่านอย่างเดียว -> ดึงข้อมูลแล้ว "สรุปด้วย JavaScript"
 // (จงใจไม่ใช้ SQL GROUP BY/View เพื่อให้เห็นว่า reduce ใน JS ก็สรุปได้)
@@ -77,6 +78,8 @@ export default async function DashboardPage() {
           </tbody>
         </table>
       </div>
+
+      <DashboardClient purchases={purchases} />
 
       {/* โต๊ะที่คึกคัก — มิติใหม่จากคอลัมน์ table_number */}
       {/* <div className="panel">
